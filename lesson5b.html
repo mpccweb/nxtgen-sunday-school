@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>NXTGEN | God Made Me Special — Follow-up Lesson</title>
+<style>
+:root{--navy:#172b4d;--blue:#4776c7;--coral:#f28b72;--gold:#ffd36e;--cream:#fffaf0;--mint:#dff2e3;--ink:#26344a}
+*{box-sizing:border-box}body{margin:0;background:#101b2d;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+#stage{height:calc(100vh - 76px);display:grid;place-items:center;padding:18px}
+.slide{display:none;width:min(100%,1200px);height:min(100%,690px);aspect-ratio:16/9;background:var(--cream);border-radius:24px;padding:clamp(22px,4vw,56px);position:relative;overflow:auto;box-shadow:0 18px 60px #0006}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-size:clamp(11px,1.4vw,16px);margin-bottom:14px}
+h1{font-size:clamp(32px,5.5vw,68px);line-height:1.05;margin:8px 0 18px;color:var(--navy)}
+h2{font-size:clamp(25px,3.6vw,44px);margin:8px 0 16px;color:var(--navy)}
+p,li{font-size:clamp(17px,2.2vw,25px);line-height:1.4}
+.sub{font-size:clamp(18px,2.5vw,29px);color:#53647a}
+.hero{font-size:clamp(70px,12vw,140px);margin:12px 0}
+.center{text-align:center;align-items:center}
+.center p{max-width:850px}
+.pill{display:inline-block;background:var(--mint);border-radius:999px;padding:9px 18px;font-weight:800;color:#246344;margin:5px}
+.footer{position:absolute;bottom:14px;left:28px;right:28px;display:flex;justify-content:space-between;color:#8290a3;font-size:12px;font-weight:bold;letter-spacing:1px}
+.btn{border:0;border-radius:14px;padding:14px 22px;background:var(--blue);color:white;font-size:18px;font-weight:800;cursor:pointer;margin:8px}
+.btn.orange{background:var(--coral);color:#392b2a}.btn.light{background:#e7edf8;color:var(--navy)}
+.reveal{display:none;background:#e2f3df;border:3px solid #9acb9c;border-radius:18px;padding:18px 24px;font-size:clamp(23px,3vw,36px);font-weight:900;margin-top:12px;color:#245c3c}
+.reveal.show{display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;margin-top:12px}
+.card{background:white;border:2px solid #e4e8ef;border-radius:18px;padding:18px;text-align:center;font-size:clamp(16px,2vw,22px)}
+.card b{display:block;font-size:clamp(28px,4vw,46px);margin-bottom:8px}
+.note{font-size:14px;color:#718096}
+#nav{height:76px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px;color:white}
+#nav button{border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
+#counter{min-width:70px;text-align:center;font-weight:bold}
+#presenter{display:none;position:fixed;inset:0;background:#f4f6fa;z-index:10;overflow:auto;padding:28px;color:var(--ink)}
+#presenter h2{margin-top:0}#presenter .panel{background:white;border-radius:16px;padding:20px;margin:14px 0;max-width:900px}
+#presenter #pNotes{white-space:pre-wrap;font-size:20px;line-height:1.5}
+body.presenter-mode{background:#eef2f8}
+body.presenter-mode #stage,body.presenter-mode #nav{display:none}
+body.presenter-mode #presenter{display:block;position:static;min-height:100vh}
+.presenter-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.presenter-label{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#4776c7}
+#pTitle{font-size:clamp(26px,4vw,42px);color:#172b4d}
+#pNotes{font-size:clamp(20px,2.2vw,26px)!important;line-height:1.55!important}
+#pIndex{font-weight:800;color:#64748b}
+#tfWrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-top:16px}
+.zone{border:5px dashed;border-radius:24px;min-height:210px;display:grid;place-items:center;font-size:clamp(38px,7vw,80px);font-weight:1000;cursor:pointer}
+.true{background:#e4f6e7;border-color:#58a66b;color:#23643b}.false{background:#ffebe6;border-color:#e77c68;color:#9a3e31}
+#tfStatement{font-size:clamp(24px,3.5vw,42px);font-weight:800;max-width:900px;margin:10px auto}
+#tfFeedback{font-size:clamp(22px,3vw,34px);font-weight:900;min-height:44px;margin:10px}
+#tfScore{font-size:18px;color:#64748b}
+@media(max-width:650px){#stage{height:calc(100vh - 112px);padding:8px}.slide{border-radius:14px;padding:22px 18px 40px;aspect-ratio:auto}.cards{grid-template-columns:1fr 1fr}.footer{font-size:9px;left:15px;right:15px}#nav{height:112px}#nav button{padding:9px 11px;font-size:13px}.zone{min-height:160px}}
+
+.zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.zone span{font-size:clamp(18px,2.4vw,30px);letter-spacing:.04em}
+
+/* Restored Days 1–6 recall slide styling */
+.recall-slide{
+  background:linear-gradient(125deg,#ffcd81 0%,#f8a7ae 55%,#bd85d6 100%);
+  justify-content:flex-start;
+  gap:clamp(5px,1vh,12px);
+}
+.recall-slide h1{
+  color:#fff;
+  text-shadow:4px 5px 0 #193d61,0 10px 18px #17365d50;
+  font-size:clamp(35px,5.6vw,78px);
+  text-align:center;
+  margin:0;
+}
+.recall-question{
+  align-self:center;background:#fffaf0;border-radius:22px;
+  padding:8px 18px;font-size:clamp(18px,2.4vw,34px);
+  font-weight:900;color:#193d61;text-align:center;margin:0 0 4px;
+}
+.recall-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(7px,1vw,14px);width:100%;
+}
+.recall-card{
+  background:#fffdf3;border:3px solid #fff;border-radius:24px;
+  box-shadow:0 9px 0 #17365d55;padding:clamp(8px,1.2vw,16px) 5px;
+  min-height:clamp(88px,12vh,135px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;cursor:pointer;
+  color:#17365d;font-family:inherit;
+}
+.recall-card .recall-emoji{font-size:clamp(30px,4.2vw,58px);line-height:1.1}
+.recall-card strong{font-size:clamp(16px,2vw,25px)}
+.recall-card .recall-answer{
+  font-size:clamp(12px,1.35vw,18px);font-weight:800;line-height:1.2;display:none;
+}
+.recall-card.recalled{background:#e8fff2;border-color:#238a62}
+.recall-card.recalled .recall-answer{display:block}
+.recall-tip{color:white;text-align:center;font-size:clamp(13px,1.5vw,20px);margin:5px auto 0}
+.compact-reveal{
+  padding:clamp(10px,2.5vh,30px);gap:clamp(3px,0.8vh,10px);
+  overflow:hidden;justify-content:center;
+}
+.compact-reveal h1{font-size:clamp(22px,5.5vh,62px);margin:0}
+.compact-reveal .sub{font-size:clamp(14px,2.8vh,25px);margin:0!important}
+.compact-reveal .btn{padding:7px 14px;flex-shrink:0}
+.compact-reveal #daySixPeople{
+  margin:0;padding:4px 8px;width:min(85%,520px);min-height:0;
+  flex:0 1 auto;background:transparent;
+}
+.compact-reveal #daySixPeople.show{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.compact-reveal #daySixPeople svg{
+  display:block;height:min(28vh,230px);width:auto;max-width:100%;
+  flex-shrink:1;min-height:0;
+}
+.compact-reveal .footer{margin-top:0;padding-top:2px;min-height:32px}
+@media(max-width:750px){
+  .recall-grid{gap:5px}
+  .recall-card{border-radius:12px;min-height:82px;padding:7px 2px}
+  .recall-card .recall-emoji{font-size:clamp(24px,5vw,42px)}
+  .recall-card strong{font-size:clamp(12px,2vw,20px)}
+  .recall-question{padding:8px 12px;margin-bottom:5px}
+  .recall-tip{margin-top:5px}
+}
+
+/* Creation Detective: clear thumbs-up/down color cues */
+.thumb-up{color:#18864b;text-shadow:0 2px 0 #d7f7df}
+.thumb-down{color:#d93636;text-shadow:0 2px 0 #ffe0e0}
+.thumb-up-zone{background:#dff7e6!important;border:4px solid #2b9b58!important;color:#146b38!important}
+.thumb-down-zone{background:#ffe2e2!important;border:4px solid #d94a4a!important;color:#a52222!important}
+.thumb-up-zone span,.thumb-down-zone span{font-weight:1000}
+
+.body-meaning-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(6px,1vw,12px);width:100%;margin:4px 0;
+}
+.body-meaning{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;background:#fffdf2;border:3px solid white;border-radius:17px;
+  padding:clamp(7px,1.1vw,13px);box-shadow:0 5px 0 #17365d20;
+  min-height:clamp(72px,11vh,108px);color:#17365d;
+}
+.body-meaning span{font-size:clamp(23px,3.2vw,42px);line-height:1.05}
+.body-meaning b{font-size:clamp(11px,1.25vw,16px);letter-spacing:.04em}
+.body-meaning small{font-size:clamp(10px,1.1vw,14px);line-height:1.2;text-align:center}
+.body-song-reminder{margin:2px 0 0;font-weight:800}
+@media(max-width:760px){
+ .body-meaning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .body-meaning{min-height:65px}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide active center" data-notes="Welcome the children warmly. Tell them today is a fun review of how God made the first people and what that means for us." data-title="Welcome">
+<div class="eyebrow">NXTGEN • FOLLOW-UP LESSON</div><h1>God Made Me Special!</h1><div class="hero">👧🏽 👦🏻 💛</div>
+<p class="sub">A fun Bible review about Adam, Eve, and God's wonderful creation.</p><span class="pill">Genesis 1:27 • Genesis 2:7 • Genesis 2:21–22</span>
+</section><section class="slide center" data-notes="Invite the children to fold their hands or sit quietly. Pray slowly and warmly. They may repeat after you or simply listen." data-title="Opening prayer">
+<div class="eyebrow">LET’S PRAY</div>
+<h1>Let’s begin with prayer.</h1>
+<div class="hero">🙏</div>
+<p class="sub">Dear God, You are great and good!<br/>We love You. Help us listen to Your Word.<br/>In Jesus’ name, Amen.</p>
+</section><section class="slide recall-slide" data-notes="Ask: What did God create on each day? Let children guess before tapping each card. Day 1: light; Day 2: sky; Day 3: land, seas and plants; Day 4: sun, moon and stars; Day 5: fish and birds; Day 6: land animals. Save the special creation of people for the next slide. Accept pointing or gestures as answers." data-title="Do you remember? Days 1–6">
+<h1>DO YOU REMEMBER?</h1><div class="recall-question">What did God create on Days 1–6?</div>
+<div class="recall-grid">
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">💡</span><strong>Day 1</strong><span class="recall-answer">Light!</span></button>
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">☁️</span><strong>Day 2</strong><span class="recall-answer">The sky!</span></button>
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">🏞️</span><strong>Day 3</strong><span class="recall-answer">Land, seas &amp; plants!</span></button>
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">🌞🌙⭐</span><strong>Day 4</strong><span class="recall-answer">Sun, moon &amp; stars!</span></button>
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">🐟🕊️</span><strong>Day 5</strong><span class="recall-answer">Fish &amp; birds!</span></button>
+<button class="recall-card" onclick="this.classList.toggle('recalled')"><span class="recall-emoji">🦁🦕</span><strong>Day 6</strong><span class="recall-answer">Land animals!</span></button></div><p class="recall-tip">👆 Tap each card to reveal!</p></section><section class="slide center compact-reveal" data-notes="After reviewing Days 1–6, ask: God made land animals on Day 6. But He also created someone very special! Let the children guess, then tap the reveal. Explain: God created people in His image (Genesis 1:26–27)." data-title="Day Six — God creates people"><div class="eyebrow">NXTGEN • LESSON 5</div><h1>But God wasn’t finished yet!</h1><p class="sub" style="margin:4px">On Day 6, God also created someone very special!</p><button class="btn orange" onclick="reveal('daySixPeople')">Who? Tap to reveal!</button><div class="reveal" id="daySixPeople" style=""><svg aria-label="Friendly illustrated people" style="" viewbox="0 0 420 235"><rect fill="#e1f7cf" height="235" rx="25" width="420"></rect><circle cx="365" cy="40" fill="#ffd66b" r="22"></circle><path d="M0 180Q90 140 210 178T420 175V235H0Z" fill="#a8d58b"></path><g aria-label="Adam" transform="translate(140 0)"><ellipse cx="0" cy="211" fill="#719d60" opacity=".35" rx="53" ry="8"></ellipse>
+<g stroke="#583b30" stroke-linejoin="round" stroke-width="2.5"><path d="M-20 158 L-20 198 Q-36 198 -34 207 Q-24 213 -7 207 L-5 160 M20 158 L20 198 Q36 198 34 207 Q24 213 7 207 L5 160" fill="#f2bd91"></path>
+<path d="M-32 103 Q-45 116 -55 137 Q-65 145 -59 154 Q-51 161 -44 149 L-21 124 M32 103 Q45 116 55 137 Q65 145 59 154 Q51 161 44 149 L21 124" fill="#f2bd91"></path>
+<path d="M-16 81 L-16 99 Q0 110 16 99 L16 81" fill="#f2bd91"></path>
+<path d="M-19 96 Q0 110 19 96 L37 105 L29 126 L38 166 Q0 176 -38 166 L-29 126 L-37 105Z" fill="#59a66a"></path>
+<path d="M-27 130 Q0 140 27 130" fill="none" opacity=".55" stroke="#ffffff" stroke-width="4"></path>
+<ellipse cx="-42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse><ellipse cx="42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse>
+<path d="M-42 49 Q-42 13 0 12 Q42 13 42 49 L40 70 Q34 96 0 98 Q-34 96 -40 70Z" fill="#f2bd91"></path>
+<path d="M-43 52 Q-51 14 -25 8 Q-14 -1 -4 8 Q9 -3 18 7 Q47 7 46 37 L41 52 Q29 32 25 28 Q3 42 -22 29 L-38 54Z" fill="#56362c"></path>
+</g><g fill="#fff"><ellipse cx="-17" cy="59" rx="10" ry="12"></ellipse><ellipse cx="17" cy="59" rx="10" ry="12"></ellipse></g>
+<g fill="#47342c"><ellipse cx="-15" cy="60" rx="5.5" ry="8"></ellipse><ellipse cx="15" cy="60" rx="5.5" ry="8"></ellipse></g><g fill="white"><circle cx="-17" cy="56" r="2.5"></circle><circle cx="13" cy="56" r="2.5"></circle></g>
+<path d="M-26 43 Q-17 37 -9 43 M9 43 Q17 37 26 43" fill="none" stroke="#56362c" stroke-linecap="round" stroke-width="3"></path>
+<ellipse cx="-28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse><ellipse cx="28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse>
+<path d="M-3 69 Q-7 75 3 75" fill="none" stroke="#b67a57" stroke-linecap="round" stroke-width="2"></path>
+<path d="M-13 79 Q0 85 13 79 Q9 94 0 93 Q-9 94 -13 79Z" fill="#793b37"></path><path d="M-10 81 Q0 85 10 81 L8 85 Q0 89 -8 85Z" fill="white"></path>
+</g><g aria-label="Eve" transform="translate(280 0)"><ellipse cx="0" cy="211" fill="#719d60" opacity=".35" rx="53" ry="8"></ellipse>
+<path d="M-44 46 Q-53 9 -10 5 Q48 -4 48 48 L53 126 Q36 145 0 127 Q-35 144 -53 126Z" fill="#56362c" stroke="#583b30" stroke-width="2.5"></path>
+<g stroke="#583b30" stroke-linejoin="round" stroke-width="2.5"><path d="M-20 158 L-20 198 Q-36 198 -34 207 Q-24 213 -7 207 L-5 160 M20 158 L20 198 Q36 198 34 207 Q24 213 7 207 L5 160" fill="#f2bd91"></path>
+<path d="M-32 103 Q-45 116 -55 137 Q-65 145 -59 154 Q-51 161 -44 149 L-21 124 M32 103 Q45 116 55 137 Q65 145 59 154 Q51 161 44 149 L21 124" fill="#f2bd91"></path>
+<path d="M-16 81 L-16 99 Q0 110 16 99 L16 81" fill="#f2bd91"></path>
+<path d="M-19 96 Q0 110 19 96 L37 105 L29 126 L48 174 Q0 189 -48 174 L-29 126 L-37 105Z" fill="#e9a14c"></path>
+<path d="M-27 130 Q0 140 27 130" fill="none" opacity=".55" stroke="#ffffff" stroke-width="4"></path>
+<ellipse cx="-42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse><ellipse cx="42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse>
+<path d="M-42 49 Q-42 13 0 12 Q42 13 42 49 L40 70 Q34 96 0 98 Q-34 96 -40 70Z" fill="#f2bd91"></path>
+<path d="M-43 53 Q-52 18 -23 7 Q17 -8 42 23 Q49 36 43 57 Q20 48 3 23 Q-13 43 -43 53Z" fill="#56362c"></path>
+</g><g fill="#fff"><ellipse cx="-17" cy="59" rx="10" ry="12"></ellipse><ellipse cx="17" cy="59" rx="10" ry="12"></ellipse></g>
+<g fill="#47342c"><ellipse cx="-15" cy="60" rx="5.5" ry="8"></ellipse><ellipse cx="15" cy="60" rx="5.5" ry="8"></ellipse></g><g fill="white"><circle cx="-17" cy="56" r="2.5"></circle><circle cx="13" cy="56" r="2.5"></circle></g>
+<path d="M-26 43 Q-17 37 -9 43 M9 43 Q17 37 26 43" fill="none" stroke="#56362c" stroke-linecap="round" stroke-width="3"></path>
+<ellipse cx="-28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse><ellipse cx="28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse>
+<path d="M-3 69 Q-7 75 3 75" fill="none" stroke="#b67a57" stroke-linecap="round" stroke-width="2"></path>
+<path d="M-13 79 Q0 85 13 79 Q9 94 0 93 Q-9 94 -13 79Z" fill="#793b37"></path><path d="M-10 81 Q0 85 10 81 L8 85 Q0 89 -8 85Z" fill="white"></path>
+<g transform="translate(31 26)"><circle fill="#fff1a6" r="5"></circle><circle cx="-6" fill="#f397b1" r="5"></circle><circle cx="6" fill="#f397b1" r="5"></circle><circle cy="-6" fill="#f397b1" r="5"></circle><circle cy="6" fill="#f397b1" r="5"></circle><circle fill="#ffe375" r="4"></circle></g></g></svg><p class="sub">God created people — Adam and Eve!</p></div><div class="footer"><span>GOD CREATES ADAM AND EVE</span><span>LESSON 5</span></div></section>
+<section class="slide center" data-notes="Say the big truth together twice: God made me, God gave me life, and every person is special because God created us." data-title="Today’s big truth">
+<div class="eyebrow">OUR BIG TRUTH</div><h1>God made me.</h1><div class="hero">🙌</div><h2>God gave me life.</h2><p class="sub">God made every person special.</p>
+</section>
+<section class="slide center" data-notes="Hold up your Bible. Ask the familiar questions: What is this? The Bible. What is in it? God's holy Word. Are God's words true? Yes! Read Genesis 1:27 from your Bible." data-title="Bible time">
+<div class="eyebrow">LET’S OPEN GOD’S WORD</div><h1>The Bible tells us the truth!</h1><div class="hero">📖</div><p class="sub">Today’s Bible passages: Genesis 1:27, 2:7, and 2:21–22.</p>
+</section>
+<section class="slide center" data-notes="Read Genesis 1:27. Explain simply: God made people in His image. This does not mean God looks exactly like us. God made people to know Him, love Him, and reflect His goodness." data-title="Made in God's image">
+<div class="eyebrow">GENESIS 1:27</div><h1>God made people special.</h1><div class="hero">🧑‍🤝‍🧑</div><p class="sub">God made you and me!</p>
+</section>
+<section class="slide center" data-notes="Read Genesis 2:7. Point to the picture: God formed Adam from the dust of the ground. Ask: What did God use to form Adam? Dust! Then explain that God breathed into Adam the breath of life." data-title="God formed Adam">
+<div class="eyebrow">GENESIS 2:7</div><h1>God formed Adam from the dust.</h1><svg aria-label="Loose dry soil from the ground, then Adam" role="img" style="width:min(75%,650px);max-height:42%;flex-shrink:1" viewbox="0 0 420 190"><ellipse cx="90" cy="132" fill="#e4d6bf" rx="81" ry="10"></ellipse><path d="M12 129Q23 116 39 110Q49 96 65 94Q78 76 91 83Q107 78 116 95Q139 101 146 116L169 130Q90 142 12 129Z" fill="#c8af87"></path><circle cx="87" cy="122" fill="#dfc8a2" r="1.2"></circle><circle cx="113" cy="125" fill="#dfc8a2" r="2.3"></circle><circle cx="29" cy="104" fill="#b59a73" r="1.8"></circle><circle cx="85" cy="116" fill="#dfc8a2" r="1.5"></circle><circle cx="50" cy="98" fill="#dfc8a2" r="1.3"></circle><circle cx="142" cy="90" fill="#dfc8a2" r="1.5"></circle><circle cx="119" cy="109" fill="#dfc8a2" r="1.3"></circle><circle cx="48" cy="111" fill="#c1a47b" r="2.0"></circle><circle cx="85" cy="75" fill="#977d59" r="1.3"></circle><circle cx="77" cy="101" fill="#c1a47b" r="2.2"></circle><circle cx="93" cy="86" fill="#dfc8a2" r="2.4"></circle><circle cx="121" cy="85" fill="#977d59" r="1.6"></circle><circle cx="77" cy="85" fill="#dfc8a2" r="1.0"></circle><circle cx="64" cy="93" fill="#c1a47b" r="2.3"></circle><circle cx="102" cy="87" fill="#b59a73" r="1.2"></circle><circle cx="74" cy="86" fill="#c1a47b" r="1.9"></circle><circle cx="72" cy="99" fill="#c1a47b" r="1.0"></circle><circle cx="98" cy="76" fill="#dfc8a2" r="1.2"></circle><circle cx="114" cy="101" fill="#b59a73" r="1.9"></circle><circle cx="64" cy="84" fill="#c1a47b" r="1.0"></circle><circle cx="89" cy="79" fill="#977d59" r="1.8"></circle><circle cx="106" cy="94" fill="#977d59" r="1.1"></circle><circle cx="22" cy="113" fill="#b59a73" r="1.8"></circle><circle cx="108" cy="79" fill="#977d59" r="2.4"></circle><circle cx="101" cy="97" fill="#977d59" r="1.0"></circle><circle cx="100" cy="105" fill="#977d59" r="0.9"></circle><circle cx="102" cy="86" fill="#b59a73" r="1.5"></circle><circle cx="145" cy="105" fill="#dfc8a2" r="1.4"></circle><circle cx="67" cy="78" fill="#b59a73" r="1.3"></circle><circle cx="87" cy="76" fill="#977d59" r="1.7"></circle><circle cx="113" cy="100" fill="#dfc8a2" r="1.9"></circle><circle cx="26" cy="110" fill="#c1a47b" r="0.7"></circle><circle cx="129" cy="98" fill="#c1a47b" r="2.3"></circle><circle cx="118" cy="112" fill="#dfc8a2" r="2.2"></circle><circle cx="24" cy="103" fill="#dfc8a2" r="2.3"></circle><circle cx="33" cy="120" fill="#dfc8a2" r="0.9"></circle><circle cx="68" cy="114" fill="#dfc8a2" r="2.3"></circle><circle cx="72" cy="82" fill="#977d59" r="2.3"></circle><circle cx="84" cy="104" fill="#dfc8a2" r="1.4"></circle><circle cx="110" cy="107" fill="#977d59" r="1.5"></circle><circle cx="112" cy="108" fill="#c1a47b" r="1.7"></circle><circle cx="86" cy="124" fill="#977d59" r="2.3"></circle><circle cx="116" cy="93" fill="#dfc8a2" r="1.7"></circle><circle cx="31" cy="102" fill="#b59a73" r="2.1"></circle><circle cx="45" cy="88" fill="#dfc8a2" r="1.3"></circle><circle cx="109" cy="107" fill="#977d59" r="1.7"></circle><circle cx="114" cy="84" fill="#c1a47b" r="1.3"></circle><circle cx="109" cy="92" fill="#977d59" r="1.4"></circle><circle cx="45" cy="94" fill="#c1a47b" r="1.5"></circle><circle cx="103" cy="94" fill="#c1a47b" r="2.4"></circle><circle cx="67" cy="80" fill="#977d59" r="1.4"></circle><circle cx="60" cy="121" fill="#dfc8a2" r="1.7"></circle><circle cx="101" cy="105" fill="#dfc8a2" r="2.0"></circle><circle cx="63" cy="121" fill="#c1a47b" r="1.5"></circle><circle cx="82" cy="122" fill="#dfc8a2" r="0.7"></circle><circle cx="110" cy="91" fill="#dfc8a2" r="1.5"></circle><circle cx="138" cy="116" fill="#b59a73" r="0.9"></circle><circle cx="129" cy="84" fill="#c1a47b" r="0.9"></circle><circle cx="36" cy="115" fill="#b59a73" r="1.1"></circle><circle cx="30" cy="106" fill="#c1a47b" r="2.0"></circle><circle cx="107" cy="88" fill="#dfc8a2" r="0.7"></circle><circle cx="55" cy="121" fill="#c1a47b" r="1.1"></circle><circle cx="55" cy="115" fill="#977d59" r="2.0"></circle><circle cx="127" cy="81" fill="#977d59" r="1.5"></circle><circle cx="65" cy="102" fill="#dfc8a2" r="1.9"></circle><circle cx="117" cy="84" fill="#c1a47b" r="1.2"></circle><circle cx="37" cy="101" fill="#b59a73" r="1.6"></circle><circle cx="97" cy="84" fill="#977d59" r="0.7"></circle><circle cx="138" cy="114" fill="#dfc8a2" r="1.2"></circle><circle cx="65" cy="108" fill="#b59a73" r="1.7"></circle><circle cx="138" cy="106" fill="#dfc8a2" r="1.5"></circle><circle cx="103" cy="105" fill="#977d59" r="1.9"></circle><circle cx="92" cy="93" fill="#dfc8a2" r="0.8"></circle><circle cx="142" cy="100" fill="#b59a73" r="1.6"></circle><circle cx="59" cy="82" fill="#977d59" r="2.2"></circle><circle cx="118" cy="109" fill="#c1a47b" r="0.7"></circle><circle cx="67" cy="115" fill="#c1a47b" r="1.7"></circle><circle cx="149" cy="96" fill="#c1a47b" r="2.2"></circle><circle cx="68" cy="80" fill="#977d59" r="1.5"></circle><circle cx="153" cy="125" fill="#c1a47b" r="2.2"></circle><circle cx="150" cy="98" fill="#b59a73" r="2.1"></circle><circle cx="38" cy="125" fill="#b59a73" r="1.2"></circle><circle cx="113" cy="119" fill="#c1a47b" r="1.9"></circle><circle cx="30" cy="123" fill="#c1a47b" r="1.7"></circle><circle cx="100" cy="98" fill="#977d59" r="2.2"></circle><circle cx="93" cy="106" fill="#c1a47b" r="1.0"></circle><text fill="#58472f" font-size="20" text-anchor="middle" x="90" y="165">Dust / soil</text><path d="M185 98H235M220 83L235 98L220 113" fill="none" stroke="#548c55" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path><g aria-label="Adam" transform="translate(320 -5) scale(.8)"><ellipse cx="0" cy="211" fill="#719d60" opacity=".35" rx="53" ry="8"></ellipse>
+<g stroke="#583b30" stroke-linejoin="round" stroke-width="2.5"><path d="M-20 158 L-20 198 Q-36 198 -34 207 Q-24 213 -7 207 L-5 160 M20 158 L20 198 Q36 198 34 207 Q24 213 7 207 L5 160" fill="#f2bd91"></path>
+<path d="M-32 103 Q-45 116 -55 137 Q-65 145 -59 154 Q-51 161 -44 149 L-21 124 M32 103 Q45 116 55 137 Q65 145 59 154 Q51 161 44 149 L21 124" fill="#f2bd91"></path>
+<path d="M-16 81 L-16 99 Q0 110 16 99 L16 81" fill="#f2bd91"></path>
+<path d="M-19 96 Q0 110 19 96 L37 105 L29 126 L38 166 Q0 176 -38 166 L-29 126 L-37 105Z" fill="#59a66a"></path>
+<path d="M-27 130 Q0 140 27 130" fill="none" opacity=".55" stroke="#ffffff" stroke-width="4"></path>
+<ellipse cx="-42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse><ellipse cx="42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse>
+<path d="M-42 49 Q-42 13 0 12 Q42 13 42 49 L40 70 Q34 96 0 98 Q-34 96 -40 70Z" fill="#f2bd91"></path>
+<path d="M-43 52 Q-51 14 -25 8 Q-14 -1 -4 8 Q9 -3 18 7 Q47 7 46 37 L41 52 Q29 32 25 28 Q3 42 -22 29 L-38 54Z" fill="#56362c"></path>
+</g><g fill="#fff"><ellipse cx="-17" cy="59" rx="10" ry="12"></ellipse><ellipse cx="17" cy="59" rx="10" ry="12"></ellipse></g>
+<g fill="#47342c"><ellipse cx="-15" cy="60" rx="5.5" ry="8"></ellipse><ellipse cx="15" cy="60" rx="5.5" ry="8"></ellipse></g><g fill="white"><circle cx="-17" cy="56" r="2.5"></circle><circle cx="13" cy="56" r="2.5"></circle></g>
+<path d="M-26 43 Q-17 37 -9 43 M9 43 Q17 37 26 43" fill="none" stroke="#56362c" stroke-linecap="round" stroke-width="3"></path>
+<ellipse cx="-28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse><ellipse cx="28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse>
+<path d="M-3 69 Q-7 75 3 75" fill="none" stroke="#b67a57" stroke-linecap="round" stroke-width="2"></path>
+<path d="M-13 79 Q0 85 13 79 Q9 94 0 93 Q-9 94 -13 79Z" fill="#793b37"></path><path d="M-10 81 Q0 85 10 81 L8 85 Q0 89 -8 85Z" fill="white"></path>
+</g><text fill="#58472f" font-size="20" text-anchor="middle" x="320" y="180">Adam</text></svg><p class="sub">God breathed into Adam the breath of life.</p>
+</section>
+<section class="slide center" data-notes="Read Genesis 2:21. Invite children to pretend to sleep in their own spots. Explain simply that God caused Adam to fall into a deep sleep." data-title="Adam sleeps"><div class="eyebrow">NXTGEN • LESSON 5</div><h1>Adam fell fast asleep</h1><div style="font-size:clamp(60px,10vw,140px);line-height:1.1">😴 💤</div><p class="sub">God caused Adam to sleep.</p><div class="footer"><span>GOD CREATES ADAM AND EVE</span><span>LESSON 5</span></div></section><section class="slide center" data-notes="Read Genesis 2:21 again. Point gently to the side of your chest. Explain without graphic detail: God took one of Adam’s ribs. A rib is a bone." data-title="Adam’s rib"><div class="eyebrow">NXTGEN • LESSON 5</div><h1>God took one rib</h1><div style="font-size:clamp(60px,10vw,140px);line-height:1.1">🦴</div><p class="sub">A rib is a bone.</p><div class="footer"><span>GOD CREATES ADAM AND EVE</span><span>LESSON 5</span></div></section><section class="slide center" data-notes="Read Genesis 2:22. Show the picture of Adam and Eve. Explain: God made Eve from Adam’s rib. Eve was the first woman. God made both Adam and Eve." data-title="God made Eve"><div class="eyebrow">NXTGEN • LESSON 5</div><h1>Meet Eve!</h1><svg aria-label="Friendly illustrated people" style="width:min(65%,600px);max-height:42%;flex-shrink:1" viewbox="0 0 420 235"><rect fill="#e1f7cf" height="235" rx="25" width="420"></rect><circle cx="365" cy="40" fill="#ffd66b" r="22"></circle><path d="M0 180Q90 140 210 178T420 175V235H0Z" fill="#a8d58b"></path><g aria-label="Adam" transform="translate(140 0)"><ellipse cx="0" cy="211" fill="#719d60" opacity=".35" rx="53" ry="8"></ellipse>
+<g stroke="#583b30" stroke-linejoin="round" stroke-width="2.5"><path d="M-20 158 L-20 198 Q-36 198 -34 207 Q-24 213 -7 207 L-5 160 M20 158 L20 198 Q36 198 34 207 Q24 213 7 207 L5 160" fill="#f2bd91"></path>
+<path d="M-32 103 Q-45 116 -55 137 Q-65 145 -59 154 Q-51 161 -44 149 L-21 124 M32 103 Q45 116 55 137 Q65 145 59 154 Q51 161 44 149 L21 124" fill="#f2bd91"></path>
+<path d="M-16 81 L-16 99 Q0 110 16 99 L16 81" fill="#f2bd91"></path>
+<path d="M-19 96 Q0 110 19 96 L37 105 L29 126 L38 166 Q0 176 -38 166 L-29 126 L-37 105Z" fill="#59a66a"></path>
+<path d="M-27 130 Q0 140 27 130" fill="none" opacity=".55" stroke="#ffffff" stroke-width="4"></path>
+<ellipse cx="-42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse><ellipse cx="42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse>
+<path d="M-42 49 Q-42 13 0 12 Q42 13 42 49 L40 70 Q34 96 0 98 Q-34 96 -40 70Z" fill="#f2bd91"></path>
+<path d="M-43 52 Q-51 14 -25 8 Q-14 -1 -4 8 Q9 -3 18 7 Q47 7 46 37 L41 52 Q29 32 25 28 Q3 42 -22 29 L-38 54Z" fill="#56362c"></path>
+</g><g fill="#fff"><ellipse cx="-17" cy="59" rx="10" ry="12"></ellipse><ellipse cx="17" cy="59" rx="10" ry="12"></ellipse></g>
+<g fill="#47342c"><ellipse cx="-15" cy="60" rx="5.5" ry="8"></ellipse><ellipse cx="15" cy="60" rx="5.5" ry="8"></ellipse></g><g fill="white"><circle cx="-17" cy="56" r="2.5"></circle><circle cx="13" cy="56" r="2.5"></circle></g>
+<path d="M-26 43 Q-17 37 -9 43 M9 43 Q17 37 26 43" fill="none" stroke="#56362c" stroke-linecap="round" stroke-width="3"></path>
+<ellipse cx="-28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse><ellipse cx="28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse>
+<path d="M-3 69 Q-7 75 3 75" fill="none" stroke="#b67a57" stroke-linecap="round" stroke-width="2"></path>
+<path d="M-13 79 Q0 85 13 79 Q9 94 0 93 Q-9 94 -13 79Z" fill="#793b37"></path><path d="M-10 81 Q0 85 10 81 L8 85 Q0 89 -8 85Z" fill="white"></path>
+</g><g aria-label="Eve" transform="translate(280 0)"><ellipse cx="0" cy="211" fill="#719d60" opacity=".35" rx="53" ry="8"></ellipse>
+<path d="M-44 46 Q-53 9 -10 5 Q48 -4 48 48 L53 126 Q36 145 0 127 Q-35 144 -53 126Z" fill="#56362c" stroke="#583b30" stroke-width="2.5"></path>
+<g stroke="#583b30" stroke-linejoin="round" stroke-width="2.5"><path d="M-20 158 L-20 198 Q-36 198 -34 207 Q-24 213 -7 207 L-5 160 M20 158 L20 198 Q36 198 34 207 Q24 213 7 207 L5 160" fill="#f2bd91"></path>
+<path d="M-32 103 Q-45 116 -55 137 Q-65 145 -59 154 Q-51 161 -44 149 L-21 124 M32 103 Q45 116 55 137 Q65 145 59 154 Q51 161 44 149 L21 124" fill="#f2bd91"></path>
+<path d="M-16 81 L-16 99 Q0 110 16 99 L16 81" fill="#f2bd91"></path>
+<path d="M-19 96 Q0 110 19 96 L37 105 L29 126 L48 174 Q0 189 -48 174 L-29 126 L-37 105Z" fill="#e9a14c"></path>
+<path d="M-27 130 Q0 140 27 130" fill="none" opacity=".55" stroke="#ffffff" stroke-width="4"></path>
+<ellipse cx="-42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse><ellipse cx="42" cy="61" fill="#f2bd91" rx="8" ry="10"></ellipse>
+<path d="M-42 49 Q-42 13 0 12 Q42 13 42 49 L40 70 Q34 96 0 98 Q-34 96 -40 70Z" fill="#f2bd91"></path>
+<path d="M-43 53 Q-52 18 -23 7 Q17 -8 42 23 Q49 36 43 57 Q20 48 3 23 Q-13 43 -43 53Z" fill="#56362c"></path>
+</g><g fill="#fff"><ellipse cx="-17" cy="59" rx="10" ry="12"></ellipse><ellipse cx="17" cy="59" rx="10" ry="12"></ellipse></g>
+<g fill="#47342c"><ellipse cx="-15" cy="60" rx="5.5" ry="8"></ellipse><ellipse cx="15" cy="60" rx="5.5" ry="8"></ellipse></g><g fill="white"><circle cx="-17" cy="56" r="2.5"></circle><circle cx="13" cy="56" r="2.5"></circle></g>
+<path d="M-26 43 Q-17 37 -9 43 M9 43 Q17 37 26 43" fill="none" stroke="#56362c" stroke-linecap="round" stroke-width="3"></path>
+<ellipse cx="-28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse><ellipse cx="28" cy="74" fill="#e98d82" opacity=".65" rx="8" ry="4"></ellipse>
+<path d="M-3 69 Q-7 75 3 75" fill="none" stroke="#b67a57" stroke-linecap="round" stroke-width="2"></path>
+<path d="M-13 79 Q0 85 13 79 Q9 94 0 93 Q-9 94 -13 79Z" fill="#793b37"></path><path d="M-10 81 Q0 85 10 81 L8 85 Q0 89 -8 85Z" fill="white"></path>
+<g transform="translate(31 26)"><circle fill="#fff1a6" r="5"></circle><circle cx="-6" fill="#f397b1" r="5"></circle><circle cx="6" fill="#f397b1" r="5"></circle><circle cy="-6" fill="#f397b1" r="5"></circle><circle cy="6" fill="#f397b1" r="5"></circle><circle fill="#ffe375" r="4"></circle></g></g></svg><p class="sub">God made Eve from Adam’s rib.</p><div class="footer"><span>GOD CREATES ADAM AND EVE</span><span>LESSON 5</span></div></section>
+<section class="slide center" data-notes="Teach the word omnipotent: all-powerful. Ask children to repeat: God is omnipotent. We can make crafts and drawings, but only God can create life." data-title="God is all-powerful">
+<div class="eyebrow">A BIG WORD ABOUT GOD</div><h1>God is ALL-POWERFUL!</h1><div class="hero">💪✨</div><h2>That means He is stronger than anyone!</h2><p class="sub">Nothing is too hard for God.</p>
+</section>
+<section class="slide center" data-notes="Lead the movements. Keep children in their own spaces. No elimination; everyone can join." data-title="Movement warm-up">
+<div class="eyebrow">LET’S MOVE!</div><h1>God Made Me Challenge</h1><div class="cards">
+<div class="card"><b>👀</b>Point to your eyes!</div><div class="card"><b>🙌</b>Raise your hands!</div><div class="card"><b>🦶</b>Stomp your feet!</div>
+</div><p class="sub">Who made your body? GOD!</p>
+</section><section class="slide center" data-notes="Lead the familiar Head, Shoulders, Knees and Toes song. Sing slowly first so Kinder children can point to each body part. After each round, pause and explain the meaning: Head — God gave me a mind to learn what is good and remember His Word. Shoulders — I can use my strength to help others and carry things for someone who needs help. Knees — I can kneel or bend my knees when I pray to God. Toes and feet — I can use my feet to walk in God's ways and go where I can do good. Eyes — I can look for ways to help. Ears — I can listen to God's Word and to others. Mouth — I can praise God and speak kind words. Nose — I can enjoy the wonderful things God made, like the smell of flowers. Remind children: God made every part of us, and we can use our whole body to love and serve Him." data-title="Head, shoulders, knees and toes">
+<div class="eyebrow">LET’S SING &amp; MOVE!</div>
+<h1>Head, Shoulders, Knees and Toes</h1>
+<p class="sub">God made every part of me!</p>
+<div class="body-meaning-grid">
+<div class="body-meaning"><span>🧠</span><b>HEAD</b><small>Think and learn what is good</small></div>
+<div class="body-meaning"><span>💪</span><b>SHOULDERS</b><small>Help others and be strong for them</small></div>
+<div class="body-meaning"><span>🙏</span><b>KNEES</b><small>Bend down and pray to God</small></div>
+<div class="body-meaning"><span>👣</span><b>TOES &amp; FEET</b><small>Walk in God's ways</small></div>
+<div class="body-meaning"><span>👀</span><b>EYES</b><small>Look for ways to help</small></div>
+<div class="body-meaning"><span>👂</span><b>EARS</b><small>Listen to God and others</small></div>
+<div class="body-meaning"><span>😊</span><b>MOUTH</b><small>Praise God and speak kindly</small></div>
+<div class="body-meaning"><span>👃</span><b>NOSE</b><small>Enjoy the wonderful things God made</small></div>
+</div>
+<p class="sub body-song-reminder">Let’s use our whole body to love and serve God!</p>
+</section>
+<section class="slide center" data-notes="Place a THUMBS UP sign on one side of the room and a THUMBS DOWN sign on the other. Ask children to stand in the middle. Read each statement slowly. Children move to the sign they choose. After they move, reveal the answer and briefly explain. Walk, do not run; no one is eliminated." data-title="Creation Detective instructions">
+<div class="eyebrow">MAIN GAME</div><h1>🔎 Creation Detective</h1><div class="hero"><span class="thumb-up">👍</span> <span class="thumb-down">👎</span></div><h2>THUMBS UP or THUMBS DOWN?</h2><p class="sub">Listen carefully. Then move to the sign that shows your answer!</p>
+</section>
+<section class="slide center" data-notes="Before class, prepare two large signs: THUMBS UP 👍 and THUMBS DOWN 👎. Put them on opposite sides of the room and keep a clear path between them. Children move to the sign that matches their answer." data-title="Set up the thumbs up/down signs">
+<div class="eyebrow">GAME SETUP</div><h1>Choose your side!</h1><div id="tfWrap"><div class="zone thumb-up-zone" onclick="chooseSide('UP')">👍<span>THUMBS UP</span></div><div class="zone thumb-down-zone" onclick="chooseSide('DOWN')">👎<span>THUMBS DOWN</span></div></div><p class="note">Teacher: Put the two signs on opposite sides of the room.</p>
+</section>
+<section class="slide center" data-notes="Read each statement aloud. Give children time to move to the thumbs up or thumbs down sign. Then tap Reveal Answer. Keep explanations short and encouraging. Use Next Statement to continue." data-title="Creation Detective game">
+<div class="eyebrow">CREATION DETECTIVE • PLAY</div><div class="note" id="tfCount">Statement 1 of 12</div>
+<div id="tfStatement">God created Adam.</div><div id="tfFeedback"></div>
+<div id="tfScore"></div>
+<button class="btn orange" onclick="revealTF()">Reveal Answer</button><button class="btn" onclick="nextTF()">Next Statement →</button>
+</section>
+<section class="slide center" data-notes="Connect the Bible truth to everyday life. Since God created every person, we should be kind, include others, and not make fun of how someone looks or what makes them different. Ask for examples of kindness." data-title="How should we treat others?">
+<div class="eyebrow">GOD’S WORD IN OUR LIVES</div><h1>God made every person.</h1><div class="hero">💛 🧑‍🤝‍🧑</div>
+<p class="sub">So we can show love, kindness, and respect to others.</p>
+<div class="cards"><div class="card">🤝<br/>Include others</div><div class="card">😊<br/>Use kind words</div><div class="card">❤️<br/>Respect everyone</div></div>
+</section>
+<section class="slide center" data-notes="Read each situation and ask children what a kind response would be. Example: Invite the child to play; say something kind; help someone who needs help." data-title="What would you do?">
+<div class="eyebrow">LET’S PRACTICE KINDNESS</div><h1>What would you do?</h1>
+<div class="cards"><div class="card"><b>🧒</b>A new child is alone.</div><div class="card"><b>🗣️</b>Someone speaks differently.</div><div class="card"><b>🧸</b>A friend needs help.</div></div>
+<p class="sub">Because God made every person, we can treat everyone with kindness.</p>
+</section>
+<section class="slide center" data-notes="Read Genesis 1:27 from your Bible in your preferred translation. Have the children repeat the verse phrase by phrase. Then try saying it with actions: God (point up), created (make hands like shaping), man and woman (gesture to everyone), in His image (point gently to self and others)." data-title="Memory verse">
+<div class="eyebrow">MEMORY VERSE • GENESIS 1:27</div><h1>God created man in His own image.</h1><div class="hero">📖</div><p class="sub">Read the full verse from your Bible. Repeat it together with actions!</p>
+</section>
+<section class="slide center" data-notes="Invite children to answer together or call on volunteers. Encourage answers without pressure." data-title="Review questions">
+<div class="eyebrow">LET’S REMEMBER</div><h1>Quick Review!</h1>
+<div class="cards"><div class="card"><b>❓</b>Who created Adam and Eve?</div><div class="card"><b>🌱</b>What did God use to form Adam?</div><div class="card"><b>💨</b>Who gave Adam life?</div></div>
+</section>
+<section class="slide center" data-notes="Ask everyone to repeat the three lines. Invite them to say it proudly but kindly." data-title="Our big truth">
+<div class="eyebrow">SAY IT TOGETHER</div><h1>God made me!</h1><h2>God gave me life!</h2><h2>God made every person special!</h2><div class="hero">🙌💛</div>
+</section>
+<section class="slide center" data-notes="Pray slowly. Children may repeat after you or listen quietly. Do not force any child to pray aloud." data-title="Closing prayer">
+<div class="eyebrow">LET’S PRAY</div><h1>Dear God,</h1><p class="sub">Thank You for making us and giving us life. Thank You for creating every person in Your image. Help us to love others, be kind, and treat everyone with respect. In Jesus’ name, Amen.</p><div class="hero">🙏</div>
+</section>
+<section class="slide center" data-notes="Thank the children for participating. Encourage them to tell their family one thing they learned today." data-title="Goodbye">
+<div class="eyebrow">GREAT JOB, DETECTIVES!</div><h1>Remember…</h1><div class="hero">💛</div><h2>God made YOU special!</h2><p class="sub">See you next Sunday!</p>
+</section>
+</div>
+<div id="nav"><button onclick="prev()">◀ Back</button><span id="counter">1 / 18</span><button onclick="next()" style="background:#f28b72">Next ▶</button><button onclick="openPresenter()">🎤 Open Teacher Notes</button><button onclick="toggleFull()">⛶ Fullscreen</button></div>
+<div id="presenter">
+<div class="presenter-top"><div><div class="presenter-label">NXTGEN • PRIVATE TEACHER SCREEN</div><h2>🎤 Teacher Notes</h2></div><div id="pIndex">Waiting for lesson…</div></div>
+<div class="panel"><div class="eyebrow">Now showing on TV</div><div id="pTitle">Open the lesson on your TV screen, then click Teacher Notes.</div></div>
+<div class="panel"><div class="eyebrow">Your teaching notes</div><div id="pNotes">Your private notes will appear here and update automatically as you change slides on the TV.</div></div>
+<div class="panel"><b>How to use your two screens</b><ol><li>Keep the lesson presentation on the TV (extended display).</li><li>Keep this Teacher Notes window on your laptop.</li><li>Use the TV presentation controls or keyboard arrows to change slides. The notes update here.</li></ol><p>For Kinder: use short sentences, demonstrate actions, repeat key ideas, and encourage every child. No child is eliminated from games.</p></div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let idx=0;
+function reveal(id){const el=document.getElementById(id);if(el)el.classList.toggle('show');}
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===idx));document.getElementById('counter').textContent=(idx+1)+' / '+slides.length;syncNotes()}
+function next(){idx=Math.min(slides.length-1,idx+1);show()}function prev(){idx=Math.max(0,idx-1);show()}
+const presenterMode=new URLSearchParams(location.search).get('presenter')==='1';
+let presenterWindow=null;
+function syncNotes(){
+ const s=slides[idx];
+ const payload={title:s.dataset.title||'',notes:s.dataset.notes||'No notes for this slide.',index:idx+1,total:slides.length};
+ if(!presenterMode && presenterWindow && !presenterWindow.closed){
+  presenterWindow.postMessage({type:'slide-update',payload},'*');
+ }
+}
+function updatePresenter(payload){
+ const title=document.getElementById('pTitle'),notes=document.getElementById('pNotes'),index=document.getElementById('pIndex');
+ if(title)title.textContent=payload.title;
+ if(notes)notes.textContent=payload.notes;
+ if(index)index.textContent=`TV slide ${payload.index} of ${payload.total}`;
+}
+if(presenterMode){
+ document.body.classList.add('presenter-mode');
+ window.addEventListener('message',e=>{if(e.data?.type==='slide-update')updatePresenter(e.data.payload)});
+ document.getElementById('pTitle').textContent='Waiting for lesson…';
+ document.getElementById('pNotes').textContent='Open the main lesson presentation on the TV. The teacher notes will appear here automatically.';
+}else{
+ function openPresenter(){
+  const url=new URL(location.href);url.searchParams.set('presenter','1');
+  presenterWindow=window.open(url.toString(),'NXTGEN_Teacher_Notes','popup=yes,width=720,height=850,left=40,top=40');
+  if(!presenterWindow){alert('Please allow pop-ups for this lesson so the Teacher Notes can open in a separate window.');return;}
+  presenterWindow.focus();
+  setTimeout(syncNotes,300);
+ }
+}
+function closePresenter(){if(presenterMode){window.close()}else if(presenterWindow&&!presenterWindow.closed){presenterWindow.close()}}
+function toggleFull(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}if(e.key==='ArrowLeft'){prev()}if(e.key==='Escape'&&!presenterMode){closePresenter()}})
+const tf=[
+["God created Adam.","UP","God created the first man, Adam."],
+["Adam was made from plastic.","DOWN","Genesis 2:7 says God formed Adam from the dust of the ground."],
+["God gave Adam the breath of life.","UP","God breathed into Adam the breath of life."],
+["Adam made himself alive.","DOWN","God is the one who gave Adam life."],
+["God created Eve.","UP","God created the first woman, Eve."],
+["Eve was created before Adam.","DOWN","God created Adam first, then made Eve."],
+["God made people special.","UP","That is what Genesis 1:27 teaches."],
+["God made only boys.","DOWN","God created both man and woman."],
+["God is all-powerful.","UP","Omnipotent means all-powerful."],
+["God made every person.","UP","Every person is created by God."],
+["It is okay to make fun of someone who looks different.","DOWN","God made every person, so we should be kind and respectful."],
+["We should show kindness to others.","UP","We can show love and respect to people God created."]
+];let tfi=0,tfRevealed=false,tfScore=0;
+function renderTF(){document.getElementById('tfCount').textContent=`Statement ${tfi+1} of ${tf.length}`;document.getElementById('tfStatement').textContent=tf[tfi][0];document.getElementById('tfFeedback').textContent='';document.getElementById('tfScore').textContent=`Correct choices: ${tfScore}`;tfRevealed=false}
+function chooseSide(side){if(tfRevealed)return;window.tfChoice=side;document.getElementById('tfFeedback').textContent=`You chose ${side === 'UP' ? 'THUMBS UP' : 'THUMBS DOWN'}! Tap “Reveal Answer” to check.`}
+function revealTF(){if(tfRevealed)return;const [q,a,why]=tf[tfi];const chosen=window.tfChoice;document.getElementById('tfFeedback').textContent=`${a === 'UP' ? '👍 THUMBS UP' : '👎 THUMBS DOWN'}! ${why}`;if(chosen===a)tfScore++;document.getElementById('tfScore').textContent=`Correct choices: ${tfScore}`;tfRevealed=true}
+function nextTF(){tfi=(tfi+1)%tf.length;window.tfChoice=null;renderTF()}
+renderTF();show();
+</script>
+</body>
+</html>
